@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: choco-pipeline
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: choco
+      POSTGRES_DB: choco_pipeline
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
